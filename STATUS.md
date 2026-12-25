@@ -1,8 +1,8 @@
 # Etat du monitoring Ladbrokes
 
-Derniere verification : **25/12/2026 20:25:35** (heure belge)
+Derniere verification : **25/12/2026 20:37:32** (heure belge)
 
 | Page | Etat | Detail |
 |---|---|---|
-| [Courses hippiques (PMU)](https://www.ladbrokes.be/fr/horseraces/#!/1_pmu-french-horse-racing) | OK | Temps de chargement: 2.6s |
+| [Courses hippiques (PMU)](https://www.ladbrokes.be/fr/horseraces/#!/1_pmu-french-horse-racing) | OK | Temps de chargement: 2.5s |
 | [Courses de lévriers](https://www.ladbrokes.be/fr/greyhound/#!/19_greyhound-racing) | ECHEC | ÉCHEC: Contenu incomplet après 20s — signaux trouvés: 0/1 requis. Manquants: Au moins 4 horaires de courses affichés |
