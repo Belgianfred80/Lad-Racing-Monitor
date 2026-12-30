@@ -57,6 +57,13 @@ jobs:
           fs.mkdirSync("archive", { recursive: true });
           const mois = d.date.slice(0, 7);
           fs.appendFileSync("archive/" + mois + ".jsonl", JSON.stringify(mesure) + "\n");
+          const ko = pts.filter(function(p){ return !p.ok; }).length;
+          const pire = pts.reduce(function(m,p){ return Math.max(m, p.ms || 0); }, 0);
+          fs.writeFileSync("latest.json", JSON.stringify({
+            state: ko ? "down" : "ok",
+            value: (pire / 1000).toFixed(1) + "s",
+            t: d.date
+          }));
           let hist = [];
           try { hist = JSON.parse(fs.readFileSync("history.json")); } catch(e) {}
           if (!Array.isArray(hist)) { hist = []; }
@@ -646,7 +653,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase || true
-          git add STATUS.md index.html history.json archive export-7-jours.csv export-complet.csv 2>/dev/null || git add STATUS.md 2>/dev/null || git add STATUS.md
+          git add STATUS.md index.html history.json latest.json archive export-7-jours.csv export-complet.csv 2>/dev/null || git add STATUS.md 2>/dev/null || git add STATUS.md
           git diff --cached --quiet || git commit -m "Mise a jour du statut"
           git push || true
 
