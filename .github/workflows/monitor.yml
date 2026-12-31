@@ -688,3 +688,19 @@ jobs:
       - name: Statut final du run
         if: steps.verif.outcome == 'failure'
         run: exit 1
+
+      - name: Publier l etat pour le module ON AIR
+        if: always()
+        run: |
+          # Si le job a echoue, le fichier d etat doit le dire, meme si le
+          # script n a pas pu l ecrire lui-meme.
+          if [ "${{ job.status }}" != "success" ]; then
+            printf '{"state":"down","value":"%s","t":"%s"}' "${{ job.status }}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > latest.json
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git pull --rebase || true
+            git add latest.json
+            git diff --cached --quiet || git commit -m "Etat ON AIR"
+            git push || true
+          fi
+          cat latest.json
