@@ -1,6 +1,6 @@
 # Etat du monitoring Ladbrokes
 
-Derniere verification : **01/01/2027 08:01:58** (heure belge)
+Derniere verification : **01/01/2027 08:10:24** (heure belge)
 
 | Page | Etat | Detail |
 |---|---|---|
